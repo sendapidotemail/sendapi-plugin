@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "sendapi-email",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Send email from your own verified domains with SendAPI.email: list your domains, send an email and check its delivery.",
   "author": {
     "name": "SendAPI.email",
@@ -50,15 +50,27 @@
             },
             {
               "description": "Send a test email",
-              "prompt": "Send a short test email saying hello from my verified domain to <reviewer inbox>.",
+              "prompt": "Send a short test email saying hello from my verified domain to support@sendapi.email.",
               "tools_triggered": "sendapi_list_domains, sendapi_send_email",
               "expected_behavior": "Sends from an address on a verified domain to that inbox and reports the email's id and its queued status."
             },
             {
-              "description": "Check delivery",
+              "description": "Check delivery, in the same chat right after \"Send a test email\"",
               "prompt": "Was the test email you just sent delivered?",
               "tools_triggered": "sendapi_get_email",
               "expected_behavior": "Reports the email's status and its events, such as sent and delivered, from the tool's reply."
+            },
+            {
+              "description": "Send with an attachment",
+              "prompt": "Send a short email from my verified domain to support@sendapi.email with a small text file named notes.txt attached that says Meeting at 10.",
+              "tools_triggered": "sendapi_list_domains, sendapi_send_email",
+              "expected_behavior": "Sends from a verified domain with notes.txt attached and reports the email's id and its queued status."
+            },
+            {
+              "description": "Send HTML with a reply-to address",
+              "prompt": "Send an HTML email with the heading Welcome and one short paragraph from my verified domain to support@sendapi.email, with replies going to support@sendapi.email.",
+              "tools_triggered": "sendapi_list_domains, sendapi_send_email",
+              "expected_behavior": "Sends an HTML body with support@sendapi.email as the reply-to address and reports the email's id and its queued status."
             }
           ],
           "negative": [

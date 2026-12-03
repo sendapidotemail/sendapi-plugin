@@ -22,6 +22,7 @@ Then run `/mcp` and sign in.
 ```
 codex plugin marketplace add sendapidotemail/sendapi-plugin
 codex plugin add sendapi-email@sendapidotemail
+codex mcp login sendapi-email
 ```
 
 Then start a new Codex session.
