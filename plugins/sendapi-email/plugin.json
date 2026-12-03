@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "sendapi-email",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Send email from your own verified domains with SendAPI.email: list your domains, send an email and check its delivery.",
   "author": {
     "name": "SendAPI.email",
@@ -88,6 +88,7 @@
             }
           ]
         },
+        "demo_recording_url": "https://sendapi.email/assets/sendapi-demo.mp4",
         "commerce": false,
         "commerce_description": "This plugin does not sell products or process payments."
       },
