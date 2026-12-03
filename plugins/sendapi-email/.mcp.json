@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sendapi-email": {
+      "type": "http",
+      "url": "https://agent.sendapi.email/mcp"
+    }
+  }
+}

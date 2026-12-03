@@ -1,0 +1,15 @@
+{
+  "name": "sendapidotemail",
+  "description": "SendAPI.email plugins",
+  "owner": {
+    "name": "SendAPI.email",
+    "email": "support@sendapi.email"
+  },
+  "plugins": [
+    {
+      "name": "sendapi-email",
+      "source": "./plugins/sendapi-email",
+      "description": "Send email from your own verified domains with SendAPI.email: list your domains, send an email and check its delivery."
+    }
+  ]
+}

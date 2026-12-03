@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "sendapi-email": {
+      "type": "streamable-http",
+      "url": "https://agent.sendapi.email/mcp"
+    }
+  }
+}

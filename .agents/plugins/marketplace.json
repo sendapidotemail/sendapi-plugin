@@ -1,0 +1,20 @@
+{
+  "name": "sendapidotemail",
+  "interface": {
+    "displayName": "SendAPI.email"
+  },
+  "plugins": [
+    {
+      "name": "sendapi-email",
+      "source": {
+        "source": "local",
+        "path": "./plugins/sendapi-email"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

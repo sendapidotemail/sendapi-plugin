@@ -1,0 +1,13 @@
+{
+  "name": "sendapi-email",
+  "version": "1.0.1",
+  "description": "Send email from your own verified domains with SendAPI.email: list your domains, send an email and check its delivery.",
+  "author": {
+    "name": "SendAPI.email",
+    "email": "support@sendapi.email",
+    "url": "https://sendapi.email"
+  },
+  "homepage": "https://sendapi.email/docs#agents",
+  "license": "Proprietary",
+  "keywords": ["email", "transactional email", "email api", "send email"]
+}

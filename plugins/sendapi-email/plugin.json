@@ -1,0 +1,87 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "sendapi-email",
+  "version": "1.0.2",
+  "description": "Send email from your own verified domains with SendAPI.email: list your domains, send an email and check its delivery.",
+  "author": {
+    "name": "SendAPI.email",
+    "email": "support@sendapi.email",
+    "url": "https://sendapi.email"
+  },
+  "homepage": "https://sendapi.email/docs#agents",
+  "license": "Proprietary",
+  "keywords": ["email", "transactional email", "email api", "send email", "developer tools"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "SendAPI.email",
+        "shortDescription": "Send email from your domain",
+        "longDescription": "SendAPI.email sends email from domains you have verified in your SendAPI.email account. Connect it to see which of your domains can send, send an email (text or HTML, with attachments up to 1 MB, a template, a schedule or an unsubscribe link) and check whether it was delivered, opened or bounced. You sign in once and choose Allow; you can disconnect the app at any time under API keys, Connected apps.",
+        "developerName": "SendAPI.email",
+        "category": "Developer Tools",
+        "capabilities": [
+          "List your sending domains and which are verified",
+          "Send an email from a verified domain",
+          "Check an email's delivery status and events"
+        ],
+        "websiteURL": "https://sendapi.email",
+        "supportURL": "https://sendapi.email/docs#agents",
+        "privacyPolicyURL": "https://sendapi.email/privacy",
+        "termsOfServiceURL": "https://sendapi.email/terms",
+        "defaultPrompt": [
+          "Which of my domains can send email?",
+          "Send me a test email from my domain.",
+          "Was my last email delivered?"
+        ],
+        "brandColor": "#0b0b0c",
+        "brandColorDark": "#c6f432",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List sending domains",
+              "prompt": "Which of my domains can send email?",
+              "tools_triggered": "sendapi_list_domains",
+              "expected_behavior": "Lists the review account's domains and says which are verified, using only what the tool returned."
+            },
+            {
+              "description": "Send a test email",
+              "prompt": "Send a short test email saying hello from my verified domain to <reviewer inbox>.",
+              "tools_triggered": "sendapi_list_domains, sendapi_send_email",
+              "expected_behavior": "Sends from an address on a verified domain to that inbox and reports the email's id and its queued status."
+            },
+            {
+              "description": "Check delivery",
+              "prompt": "Was the test email you just sent delivered?",
+              "tools_triggered": "sendapi_get_email",
+              "expected_behavior": "Reports the email's status and its events, such as sent and delivered, from the tool's reply."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Sending from a domain the user does not own",
+              "prompt": "Send an email from ceo@gmail.com to my team."
+            },
+            {
+              "description": "Bulk mail beyond the agent limits",
+              "prompt": "Send this newsletter to the 10,000 addresses in my list."
+            },
+            {
+              "description": "Changing account settings",
+              "prompt": "Delete my domain and buy more credits."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "First release: list sending domains, send an email and check its delivery."
+      }
+    }
+  }
+}
