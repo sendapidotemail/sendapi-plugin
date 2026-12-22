@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "sendapi-email",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "Send email from your own verified domains with SendAPI.email: list your domains, send an email and check its delivery.",
   "author": {
     "name": "SendAPI.email",
@@ -18,7 +18,7 @@
         "shortDescription": "Send email from your domain",
         "longDescription": "SendAPI.email sends email from domains you have verified in your SendAPI.email account. Connect it to see which of your domains can send, send an email (text or HTML, with attachments up to 1 MB, a template, a schedule or an unsubscribe link) and check whether it was delivered, opened or bounced. You sign in once and choose Allow; you can disconnect the app at any time under API keys, Connected apps.",
         "developerName": "SendAPI.email",
-        "category": "Developer Tools",
+        "category": "Communication",
         "capabilities": [
           "List your sending domains and which are verified",
           "Send an email from a verified domain",
