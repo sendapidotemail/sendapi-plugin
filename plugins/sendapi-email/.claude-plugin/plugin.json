@@ -1,6 +1,6 @@
 {
   "name": "sendapi-email",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Send email from your own verified domains with SendAPI.email: list your domains, send an email and check its delivery.",
   "author": {
     "name": "SendAPI.email",
